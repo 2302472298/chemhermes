@@ -1,5 +1,6 @@
 import json
 import asyncio
+import os
 from openai import AsyncOpenAI
 from fastapi.responses import StreamingResponse
 from core.database import get_messages, save_messages
@@ -7,9 +8,10 @@ from skills.prompts import SYSTEM_PROMPT
 from tools.schemas import TOOLS
 from tools.rdkit_engine import fetch_and_generate_3d
 
-DEEPSEEK_BASE = "https://api.deepseek.com"
-DEEPSEEK_API_KEY = "sk-c9c5270eef374519bc2438396022400c"
-HEARTBEAT_INTERVAL = 15
+DEEPSEEK_BASE = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
+HEARTBEAT_INTERVAL = int(os.getenv("HEARTBEAT_INTERVAL", "15"))
 
 
 def _get_client():
@@ -41,7 +43,7 @@ async def chat_stream_generator(session_id: str, user_input: str):
 
     # First LLM call
     stream = await client.chat.completions.create(
-        model="deepseek-v4-pro",
+        model=DEEPSEEK_MODEL,
         messages=messages,
         tools=TOOLS,
         stream=True,
@@ -100,7 +102,7 @@ async def chat_stream_generator(session_id: str, user_input: str):
         })
 
         stream2 = await client.chat.completions.create(
-            model="deepseek-v4-pro",
+            model=DEEPSEEK_MODEL,
             messages=messages,
             stream=True,
         )
