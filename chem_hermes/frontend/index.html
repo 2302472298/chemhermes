@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化学赫耳墨斯 — ChemHermes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- 背景分子网格 -->
+    <div class="bg-pattern"></div>
+    <div class="bg-gradient"></div>
+
+    <div id="app">
+        <!-- 左侧：对话面板 -->
+        <div id="left-panel">
+            <div id="chat-header">
+                <div class="brand">
+                    <span class="brand-icon">⚗️</span>
+                    <h1>ChemHermes</h1>
+                </div>
+                <div class="header-status">
+                    <span id="status-dot" class="dot-idle"></span>
+                    <span id="status-text">就绪</span>
+                </div>
+            </div>
+
+            <div id="chat-messages">
+                <div class="welcome-msg">
+                    <div class="welcome-icon">🧪</div>
+                    <p class="welcome-title">欢迎使用化学赫耳墨斯</p>
+                    <p class="welcome-sub">输入分子名称，即可查看 3D 结构并与之对话</p>
+                    <div class="welcome-hints">
+                        <span>阿司匹林</span><span>咖啡因</span><span>苯环</span><span>青蒿素</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="chat-input" placeholder="输入分子名称或化学问题…" autocomplete="off">
+                    <button id="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                            <polyline points="5 12 12 5 19 12"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：3D 查看器 + 画板 -->
+        <div id="right-panel">
+            <div id="viewer-toolbar">
+                <div class="toolbar-group">
+                    <button id="btn-view-mode" class="mode-btn active" onclick="toggleMode('view')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
+                        观察
+                    </button>
+                    <button id="btn-draw-mode" class="mode-btn" onclick="toggleMode('draw')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+                        批注
+                    </button>
+                </div>
+                <div class="toolbar-group">
+                    <button id="btn-clear" onclick="clearCanvas()">清除笔迹</button>
+                    <button id="btn-reset" onclick="resetViewer()">重置视角</button>
+                </div>
+            </div>
+            <div id="viewer-container">
+                <div id="3d-viewer"></div>
+                <canvas id="overlay-canvas"></canvas>
+                <div id="viewer-empty">
+                    <div class="empty-icon">🔬</div>
+                    <p>在左侧对话中输入分子名称</p>
+                    <p class="empty-sub">3D 结构将在此显示</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/3Dmol-min.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>
